@@ -1,3 +1,4 @@
+```php
 <?php
 require_once "../config/database.php";
 
@@ -26,7 +27,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $disease
     ])) {
 
-        // Generate Token using Patient ID
         $patient_id = $conn->lastInsertId();
 
         $token_number = "T" . str_pad($patient_id, 4, "0", STR_PAD_LEFT);
@@ -193,7 +193,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     ctx.fillText("Gender: " + tokenData.gender, 350, 380);
 
                     ctx.font = "18px Arial";
-                    ctx.fillText("Please keep this token for your hospital visit.", 65, 440);
+                    ctx.fillText(
+                        "Please keep this token for your hospital visit.",
+                        65,
+                        440
+                    );
 
                     const link = document.createElement("a");
 
@@ -208,47 +212,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <?php if (!$tokenData): ?>
 
-        <form method="POST">
+            <form method="POST">
 
-            <label>Full Name</label>
-            <input type="text" name="full_name"
-                   placeholder="Enter patient name" required>
+                <label>Full Name</label>
+                <input type="text" name="full_name"
+                       placeholder="Enter patient name" required>
 
-            <label>Mobile Number</label>
-            <input type="tel" name="mobile"
-                   placeholder="Enter mobile number" required>
+                <label>Mobile Number</label>
+                <input type="tel" name="mobile"
+                       placeholder="Enter mobile number" required>
 
-            <label>Age</label>
-            <input type="number" name="age"
-                   placeholder="Enter age" min="1" max="120" required>
+                <label>Age</label>
+                <input type="number" name="age"
+                       placeholder="Enter age"
+                       min="1" max="120" required>
 
-            <label>Gender</label>
-            <select name="gender" required>
-                <option value="">Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-            </select>
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
 
-            <label>Disease</label>
-            <input type="text" name="disease"
-                   placeholder="Enter disease" required>
+                <label>Disease</label>
+                <input type="text" name="disease"
+                       placeholder="Enter disease" required>
 
-            <button type="submit">Register Patient</button>
+                <button type="submit">Register Patient</button>
 
-        </form>
+            </form>
 
         <?php endif; ?>
-
-        <br>
-
-        <a href="patient_list.php">View Registered Patients</a>
-
-        <br><br>
-
-        <a href="../admin/dashboard.php">Back to Dashboard</a>
 
     </div>
 
 </body>
 </html>
+```

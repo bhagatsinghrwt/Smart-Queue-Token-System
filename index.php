@@ -1,3 +1,4 @@
+```php
 <?php
 require_once "config/database.php";
 ?>
@@ -30,91 +31,42 @@ require_once "config/database.php";
             color: #333;
         }
 
-        header {
-            background: #1565c0;
-            color: white;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        /* Home Image */
+
+        .home-banner {
+            width: 100%;
+            max-width: 1536px;
+            margin: auto;
+            position: relative;
         }
 
-        header h2 {
-            font-size: 23px;
+        .home-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 22px;
-            font-size: 15px;
+        /* Patient Registration Click Area */
+
+        .patient-link {
+            position: absolute;
+            left: 12.5%;
+            top: 76%;
+            width: 30%;
+            height: 8%;
         }
 
-        nav a:hover {
-            text-decoration: underline;
+        /* Admin Login Click Area */
+
+        .admin-link {
+            position: absolute;
+            left: 61%;
+            top: 76%;
+            width: 28%;
+            height: 8%;
         }
 
-        .hero {
-            min-height: 520px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-        }
-
-        .hero-content {
-            max-width: 750px;
-        }
-
-        .hero h1 {
-            font-size: 42px;
-            color: #0d47a1;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            line-height: 1.7;
-            color: #555;
-            margin-bottom: 30px;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 25px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .register-btn {
-            background: #1976d2;
-            color: white;
-        }
-
-        .register-btn:hover {
-            background: #0d47a1;
-        }
-
-        .login-btn {
-            background: white;
-            color: #1565c0;
-            border: 2px solid #1565c0;
-        }
-
-        .login-btn:hover {
-            background: #e3f2fd;
-        }
+        /* Services */
 
         .features {
             padding: 55px 8%;
@@ -152,6 +104,8 @@ require_once "config/database.php";
             line-height: 1.6;
         }
 
+        /* Live Queue */
+
         .queue-section {
             text-align: center;
             padding: 35px 20px 55px;
@@ -162,6 +116,22 @@ require_once "config/database.php";
             margin-bottom: 20px;
         }
 
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+        }
+
+        /* Footer */
+
         footer {
             background: #0d47a1;
             color: white;
@@ -170,21 +140,17 @@ require_once "config/database.php";
         }
 
         @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
+
+            .features {
+                padding: 35px 15px;
             }
 
-            nav a {
-                margin: 0 7px;
+            .feature-card {
+                width: 100%;
             }
 
-            .hero h1 {
-                font-size: 30px;
-            }
-
-            .hero p {
-                font-size: 16px;
+            .queue-section {
+                padding: 30px 15px;
             }
         }
     </style>
@@ -192,40 +158,29 @@ require_once "config/database.php";
 
 <body>
 
-    <header>
-        <h2>Smart Queue System</h2>
+    <!-- Home Page Image -->
 
-        <nav>
-            <a href="index.php">Home</a>
-            <a href="patient/register.php">Register</a>
-            <a href="admin/login.php">Admin Login</a>
-        </nav>
-    </header>
+    <section class="home-banner">
 
-    <section class="hero">
-        <div class="hero-content">
+        <img
+            src="assets/images/smart-queue-home.png"
+            alt="Smart Queue Hospital Registration and Admin Login">
 
-            <h1>Welcome to Smart Queue Token System</h1>
+        <a
+            href="patient/register.php"
+            class="patient-link"
+            aria-label="Patient Registration">
+        </a>
 
-            <p>
-                Manage hospital appointments and patient queues easily.
-                Register yourself, book appointments and get your token
-                without waiting in long queues.
-            </p>
+        <a
+            href="admin/login.php"
+            class="admin-link"
+            aria-label="Admin Login">
+        </a>
 
-            <div class="buttons">
-
-                <a href="patient/register.php" class="btn register-btn">
-                    Patient Registration
-                </a>
-
-                <a href="admin/login.php" class="btn login-btn">
-                    Admin Login
-                </a>
-
-            </div>
-        </div>
     </section>
+
+    <!-- Our Services -->
 
     <section class="features">
 
@@ -258,36 +213,49 @@ require_once "config/database.php";
             </div>
 
         </div>
+
     </section>
+
+    <!-- Live Queue -->
 
     <section class="queue-section">
 
         <h2>View Live Queue</h2>
 
-        <a href="patient/queue_display.php" class="btn register-btn">
+        <a href="patient/queue_display.php" class="btn">
             Open Queue Display
         </a>
 
     </section>
+
+    <!-- Footer -->
 
     <footer>
         <p>© 2026 Smart Queue Token System. All Rights Reserved.</p>
     </footer>
 
     <!-- Service Worker Registration -->
+
     <script>
         if ("serviceWorker" in navigator) {
+
             window.addEventListener("load", function () {
+
                 navigator.serviceWorker.register("sw.js")
+
                     .then(function () {
                         console.log("Service Worker Registered");
                     })
+
                     .catch(function (error) {
                         console.log("Service Worker Error:", error);
                     });
+
             });
+
         }
     </script>
 
 </body>
 </html>
+```
