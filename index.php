@@ -11,6 +11,12 @@ require_once "config/database.php";
 
     <title>Smart Queue Token System</title>
 
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
     <style>
         * {
             margin: 0;
@@ -187,7 +193,6 @@ require_once "config/database.php";
 <body>
 
     <header>
-
         <h2>Smart Queue System</h2>
 
         <nav>
@@ -195,11 +200,9 @@ require_once "config/database.php";
             <a href="patient/register.php">Register</a>
             <a href="admin/login.php">Admin Login</a>
         </nav>
-
     </header>
 
     <section class="hero">
-
         <div class="hero-content">
 
             <h1>Welcome to Smart Queue Token System</h1>
@@ -221,9 +224,7 @@ require_once "config/database.php";
                 </a>
 
             </div>
-
         </div>
-
     </section>
 
     <section class="features">
@@ -257,7 +258,6 @@ require_once "config/database.php";
             </div>
 
         </div>
-
     </section>
 
     <section class="queue-section">
@@ -271,10 +271,23 @@ require_once "config/database.php";
     </section>
 
     <footer>
-
         <p>© 2026 Smart Queue Token System. All Rights Reserved.</p>
-
     </footer>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("sw.js")
+                    .then(function () {
+                        console.log("Service Worker Registered");
+                    })
+                    .catch(function (error) {
+                        console.log("Service Worker Error:", error);
+                    });
+            });
+        }
+    </script>
 
 </body>
 </html>
